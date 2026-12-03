@@ -1,281 +1,269 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<!DOCTYPE html>
 <html>
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000; min-height: 14.0px}
-    span.s1 {font-kerning: none}
-  </style>
+<meta charset="UTF-8">
+<title>Frog House Chores Deluxe</title>
+<style>
+body{
+ font-family:Arial,sans-serif;
+ text-align:center;
+ background:#b8f5a2;
+}
+#hud{
+ font-size:24px;
+ margin:10px;
+}
+#game{
+ width:800px;
+ height:500px;
+ margin:auto;
+ border:4px solid green;
+ background:#eefde4;
+ position:relative;
+ overflow:hidden;
+}
+#frog{
+ position:absolute;
+ font-size:45px;
+ left:50px;
+ top:400px;
+}
+.chore{
+ position:absolute;
+ font-size:40px;
+}
+#mum{
+ position:absolute;
+ font-size:45px;
+ left:650px;
+ top:50px;
+}
+#shop{
+ position:absolute;
+ left:650px;
+ top:380px;
+ font-size:40px;
+}
+#message{
+ height:30px;
+ font-size:22px;
+ color:darkgreen;
+ margin:10px;
+}
+#winScreen{
+ display:none;
+ position:absolute;
+ width:100%;
+ height:100%;
+ background:rgba(255,255,255,0.95);
+ font-size:40px;
+ padding-top:150px;
+}
+#instructions{
+ font-size:18px;
+ margin:10px;
+}
+button{
+ font-size:18px;
+ padding:8px 16px;
+ margin:10px;
+ cursor:pointer;
+}
+</style>
 </head>
 <body>
-<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
-<p class="p1"><span class="s1">&lt;html&gt;</span></p>
-<p class="p1"><span class="s1">&lt;head&gt;</span></p>
-<p class="p1"><span class="s1">&lt;meta charset="UTF-8"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;title&gt;Frog House Chores Deluxe&lt;/title&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;style&gt;</span></p>
-<p class="p1"><span class="s1">body{</span></p>
-<p class="p1"><span class="s1">    font-family:Arial,sans-serif;</span></p>
-<p class="p1"><span class="s1">    text-align:center;</span></p>
-<p class="p1"><span class="s1">    background:#b8f5a2;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">#hud{</span></p>
-<p class="p1"><span class="s1">    font-size:24px;</span></p>
-<p class="p1"><span class="s1">    margin:10px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">#game{</span></p>
-<p class="p1"><span class="s1">    width:800px;</span></p>
-<p class="p1"><span class="s1">    height:500px;</span></p>
-<p class="p1"><span class="s1">    margin:auto;</span></p>
-<p class="p1"><span class="s1">    border:4px solid green;</span></p>
-<p class="p1"><span class="s1">    background:#eefde4;</span></p>
-<p class="p1"><span class="s1">    position:relative;</span></p>
-<p class="p1"><span class="s1">    overflow:hidden;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">#frog{</span></p>
-<p class="p1"><span class="s1">    position:absolute;</span></p>
-<p class="p1"><span class="s1">    font-size:45px;</span></p>
-<p class="p1"><span class="s1">    left:50px;</span></p>
-<p class="p1"><span class="s1">    top:400px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">.chore{</span></p>
-<p class="p1"><span class="s1">    position:absolute;</span></p>
-<p class="p1"><span class="s1">    font-size:40px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">#mum{</span></p>
-<p class="p1"><span class="s1">    position:absolute;</span></p>
-<p class="p1"><span class="s1">    font-size:45px;</span></p>
-<p class="p1"><span class="s1">    left:650px;</span></p>
-<p class="p1"><span class="s1">    top:50px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">#shop{</span></p>
-<p class="p1"><span class="s1">    position:absolute;</span></p>
-<p class="p1"><span class="s1">    left:650px;</span></p>
-<p class="p1"><span class="s1">    top:380px;</span></p>
-<p class="p1"><span class="s1">    font-size:40px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">#message{</span></p>
-<p class="p1"><span class="s1">    height:30px;</span></p>
-<p class="p1"><span class="s1">    font-size:22px;</span></p>
-<p class="p1"><span class="s1">    color:darkgreen;</span></p>
-<p class="p1"><span class="s1">    margin:10px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">#winScreen{</span></p>
-<p class="p1"><span class="s1">    display:none;</span></p>
-<p class="p1"><span class="s1">    position:absolute;</span></p>
-<p class="p1"><span class="s1">    width:100%;</span></p>
-<p class="p1"><span class="s1">    height:100%;</span></p>
-<p class="p1"><span class="s1">    background:rgba(255,255,255,0.95);</span></p>
-<p class="p1"><span class="s1">    font-size:40px;</span></p>
-<p class="p1"><span class="s1">    padding-top:150px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">&lt;/style&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
-<p class="p1"><span class="s1">&lt;body&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;h1&gt;🐸 Frog House Chores Deluxe&lt;/h1&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;div id="hud"&gt;</span></p>
-<p class="p1"><span class="s1">Score: &lt;span id="score"&gt;0&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">|</span></p>
-<p class="p1"><span class="s1">Coins: &lt;span id="coins"&gt;0&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">|</span></p>
-<p class="p1"><span class="s1">Time: &lt;span id="time"&gt;60&lt;/span&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;div id="message"&gt;</span></p>
-<p class="p1"><span class="s1">Mum Frog: Finish all chores before dinner!</span></p>
-<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;div id="game"&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;div id="winScreen"&gt;</span></p>
-<p class="p1"><span class="s1">🏆 YOU WIN! 🏆&lt;br&gt;&lt;br&gt;</span></p>
-<p class="p1"><span class="s1">The Frog House is Spotless!</span></p>
-<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;div id="frog"&gt;🐸&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;div id="mum"&gt;👵🐸&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;div class="chore" id="dishes" style="left:200px;top:80px;"&gt;🧽&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;div class="chore" id="broom" style="left:420px;top:320px;"&gt;🧹&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;div class="chore" id="plant" style="left:300px;top:180px;"&gt;🪴&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;div id="shop"&gt;🎩&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;script&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">let frog=document.getElementById("frog");</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">let frogX=50;</span></p>
-<p class="p1"><span class="s1">let frogY=400;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">let score=0;</span></p>
-<p class="p1"><span class="s1">let coins=0;</span></p>
-<p class="p1"><span class="s1">let choresDone=0;</span></p>
-<p class="p1"><span class="s1">let time=60;</span></p>
-<p class="p1"><span class="s1">let hatBought=false;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">let chores=["dishes","broom","plant"];</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function updateFrog(){</span></p>
-<p class="p1"><span class="s1">    frog.style.left=frogX+"px";</span></p>
-<p class="p1"><span class="s1">    frog.style.top=frogY+"px";</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">document.addEventListener("keydown",function(e){</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    if(e.key==="ArrowRight") frogX+=15;</span></p>
-<p class="p1"><span class="s1">    if(e.key==="ArrowLeft") frogX-=15;</span></p>
-<p class="p1"><span class="s1">    if(e.key==="ArrowUp") frogY-=15;</span></p>
-<p class="p1"><span class="s1">    if(e.key==="ArrowDown") frogY+=15;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    frogX=Math.max(0,Math.min(750,frogX));</span></p>
-<p class="p1"><span class="s1">    frogY=Math.max(0,Math.min(450,frogY));</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    updateFrog();</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    if(e.key===" "){</span></p>
-<p class="p1"><span class="s1">        interact();</span></p>
-<p class="p1"><span class="s1">    }</span></p>
-<p class="p1"><span class="s1">});</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function isNear(element){</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    let rect=element.getBoundingClientRect();</span></p>
-<p class="p1"><span class="s1">    let game=document.getElementById("game").getBoundingClientRect();</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    let ex=rect.left-game.left;</span></p>
-<p class="p1"><span class="s1">    let ey=rect.top-game.top;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    return Math.abs(frogX-ex)&lt;70 &amp;&amp;</span></p>
-<p class="p1"><span class="s1">           Math.abs(frogY-ey)&lt;70;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function interact(){</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    chores.forEach(id=&gt;{</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        let obj=document.getElementById(id);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        if(obj.style.display!=="none" &amp;&amp; isNear(obj)){</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">            obj.style.display="none";</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">            score+=10;</span></p>
-<p class="p1"><span class="s1">            coins+=5;</span></p>
-<p class="p1"><span class="s1">            choresDone++;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">            document.getElementById("score").textContent=score;</span></p>
-<p class="p1"><span class="s1">            document.getElementById("coins").textContent=coins;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">            document.getElementById("message").textContent=</span></p>
-<p class="p1"><span class="s1">              "Ribbit! Chore completed!";</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">            checkWin();</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    });</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    let shop=document.getElementById("shop");</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    if(isNear(shop)){</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        if(!hatBought &amp;&amp; coins&gt;=15){</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">            coins-=15;</span></p>
-<p class="p1"><span class="s1">            hatBought=true;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">            document.getElementById("coins").textContent=coins;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">            frog.innerHTML="🎩🐸";</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">            document.getElementById("message").textContent=</span></p>
-<p class="p1"><span class="s1">            "Fancy Frog Hat Purchased!";</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p1"><span class="s1">        else if(!hatBought){</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">            document.getElementById("message").textContent=</span></p>
-<p class="p1"><span class="s1">            "Need 15 coins for a hat!";</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p1"><span class="s1">    }</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function checkWin(){</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    if(choresDone===3){</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        document.getElementById("message").textContent=</span></p>
-<p class="p1"><span class="s1">        "Mum Frog: Excellent work!";</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        document.getElementById("winScreen").style.display="block";</span></p>
-<p class="p1"><span class="s1">    }</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">let timer=setInterval(function(){</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    time--;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    document.getElementById("time").textContent=time;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    if(time&lt;=0){</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        clearInterval(timer);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        if(choresDone&lt;3){</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">            document.getElementById("message").textContent=</span></p>
-<p class="p1"><span class="s1">            "Time's up! Mum Frog is disappointed.";</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">            alert("Game Over!");</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p1"><span class="s1">    }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">},1000);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">const funnyMessages=[</span></p>
-<p class="p1"><span class="s1">"Being responsible is exhausting!",</span></p>
-<p class="p1"><span class="s1">"Ribbit! I deserve a snack!",</span></p>
-<p class="p1"><span class="s1">"Cleaning is hard work!",</span></p>
-<p class="p1"><span class="s1">"I hope nobody notices that corner.",</span></p>
-<p class="p1"><span class="s1">"This broom is bigger than me!"</span></p>
-<p class="p1"><span class="s1">];</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">setInterval(function(){</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    if(choresDone&lt;3){</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        let msg=</span></p>
-<p class="p1"><span class="s1">        funnyMessages[Math.floor(Math.random()*funnyMessages.length)];</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        document.getElementById("message").textContent=msg;</span></p>
-<p class="p1"><span class="s1">    }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">},8000);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;/script&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+
+<h1>🐸 Frog House Chores Deluxe</h1>
+
+<div id="hud">
+Score: <span id="score">0</span>
+|
+Coins: <span id="coins">0</span>
+|
+Time: <span id="time">60</span>
+</div>
+
+<div id="message">
+Mum Frog: Finish all chores before dinner!
+</div>
+
+<p id="instructions">Use the arrow keys to move, press Space to do a chore. Finish all 3 chores in 60 seconds — visit the 🎩 with 15 coins for a hat!</p>
+
+<div id="game">
+
+<div id="winScreen">
+🏆 YOU WIN! 🏆<br><br>
+The Frog House is Spotless!<br><br>
+<button onclick="location.reload()">Play Again</button>
+</div>
+
+<div id="frog">🐸</div>
+
+<div id="mum">👵🐸</div>
+
+<div class="chore" id="dishes" style="left:200px;top:80px;">🧽</div>
+
+<div class="chore" id="broom" style="left:420px;top:320px;">🧹</div>
+
+<div class="chore" id="plant" style="left:300px;top:180px;">🪴</div>
+
+<div id="shop">🎩</div>
+
+</div>
+
+<p><button onclick="location.reload()">Restart Game</button></p>
+
+<script>
+
+let frog=document.getElementById("frog");
+
+let frogX=50;
+let frogY=400;
+
+let score=0;
+let coins=0;
+let choresDone=0;
+let time=60;
+let hatBought=false;
+
+let chores=["dishes","broom","plant"];
+
+function updateFrog(){
+ frog.style.left=frogX+"px";
+ frog.style.top=frogY+"px";
+}
+
+document.addEventListener("keydown",function(e){
+
+ if(e.key==="ArrowRight") frogX+=15;
+ if(e.key==="ArrowLeft") frogX-=15;
+ if(e.key==="ArrowUp") frogY-=15;
+ if(e.key==="ArrowDown") frogY+=15;
+
+ frogX=Math.max(0,Math.min(750,frogX));
+ frogY=Math.max(0,Math.min(450,frogY));
+
+ updateFrog();
+
+ if(e.key===" "){
+ interact();
+ }
+});
+
+function isNear(element){
+
+ let rect=element.getBoundingClientRect();
+ let game=document.getElementById("game").getBoundingClientRect();
+
+ let ex=rect.left-game.left;
+ let ey=rect.top-game.top;
+
+ return Math.abs(frogX-ex)<70 &&
+ Math.abs(frogY-ey)<70;
+}
+
+function interact(){
+
+ chores.forEach(id=>{
+
+ let obj=document.getElementById(id);
+
+ if(obj.style.display!=="none" && isNear(obj)){
+
+ obj.style.display="none";
+
+ score+=10;
+ coins+=5;
+ choresDone++;
+
+ document.getElementById("score").textContent=score;
+ document.getElementById("coins").textContent=coins;
+
+ document.getElementById("message").textContent=
+ "Ribbit! Chore completed!";
+
+ checkWin();
+ }
+
+ });
+
+ let shop=document.getElementById("shop");
+
+ if(isNear(shop)){
+
+ if(!hatBought && coins>=15){
+
+ coins-=15;
+ hatBought=true;
+
+ document.getElementById("coins").textContent=coins;
+
+ frog.innerHTML="🎩🐸";
+
+ document.getElementById("message").textContent=
+ "Fancy Frog Hat Purchased!";
+ }
+ else if(!hatBought){
+
+ document.getElementById("message").textContent=
+ "Need 15 coins for a hat!";
+ }
+ }
+}
+
+function checkWin(){
+
+ if(choresDone===3){
+
+ document.getElementById("message").textContent=
+ "Mum Frog: Excellent work!";
+
+ document.getElementById("winScreen").style.display="block";
+ }
+}
+
+let timer=setInterval(function(){
+
+ time--;
+
+ document.getElementById("time").textContent=time;
+
+ if(time<=0){
+
+ clearInterval(timer);
+
+ if(choresDone<3){
+
+ document.getElementById("message").textContent=
+ "Time's up! Mum Frog is disappointed.";
+
+ alert("Game Over!");
+ }
+ }
+
+},1000);
+
+const funnyMessages=[
+"Being responsible is exhausting!",
+"Ribbit! I deserve a snack!",
+"Cleaning is hard work!",
+"I hope nobody notices that corner.",
+"This broom is bigger than me!"
+];
+
+setInterval(function(){
+
+ if(choresDone<3){
+
+ let msg=
+ funnyMessages[Math.floor(Math.random()*funnyMessages.length)];
+
+ document.getElementById("message").textContent=msg;
+ }
+
+},8000);
+
+</script>
+
 </body>
 </html>
